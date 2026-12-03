@@ -251,7 +251,7 @@ class SatelliteDownloader:
         # this gets the data approxiamtely above spain
         ds = ds.sel(y_geostationary=slice(4_000_000, None))
         # y_geostationary between -2million and 0.5 million
-        ds = ds.sel(y_geostationary=slice(-2_000_000, 500_000))
+        ds = ds.sel(x_geostationary=slice(500_000, -2_000_000))
 
         # We slice the data to the required time window for the model, plus a buffer to allow for
         # interpolation of missing timestamps
