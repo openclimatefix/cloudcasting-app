@@ -18,6 +18,9 @@ def get_sat_shell():
     # Remove original time dim
     ds = ds.drop_vars("time")
 
+    # order x_geostationary corder monoticially
+    ds = ds.sortby("x_geostationary")
+
     # The shell was saved with the channels under `variable`, but the production satellite store
     # names that dimension `channel` - see `sat_pred.dataset.open_sat_data`
     return ds.rename({"variable": "channel"})
